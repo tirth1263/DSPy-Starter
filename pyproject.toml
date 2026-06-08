@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dspy-starter"
+version = "0.1.0"
+description = "A Nebius-powered DSPy ReAct starter agent with Wikipedia search and Python computation tools."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tirth Rank" }]
+keywords = ["dspy", "react", "agent", "nebius", "llm", "wikipedia", "python"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "dspy>=3.0.0,<4",
+  "python-dotenv>=1.0.1",
+  "rich>=13.7.1",
+  "wikipedia>=1.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.7.0",
+]
+
+[project.scripts]
+dspy-starter = "dspy_starter.cli:main"
+
+[project.urls]
+Homepage = "https://tirth1263.github.io/DSPy-Starter/"
+Repository = "https://github.com/tirth1263/DSPy-Starter"
+Issues = "https://github.com/tirth1263/DSPy-Starter/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
